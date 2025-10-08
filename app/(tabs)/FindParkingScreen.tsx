@@ -49,7 +49,10 @@ export default function FindParkingScreen({ navigation }: any) {
   };
 
   const handleBooking = (place: any) => {
-    navigation.navigate('Booking', { place });
+    navigation.navigate('Booking', { 
+      place,
+      // Add any other parameters you need to pass to the booking screen
+    });
   };
 
   return (

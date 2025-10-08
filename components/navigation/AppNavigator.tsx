@@ -23,6 +23,25 @@ const AuthStack = () => (
   </Stack.Navigator>
 );
 
+const FindParkingStack = () => (
+  <Stack.Navigator>
+    <Stack.Screen 
+      name="FindParkingMain" 
+      component={FindParkingScreen} 
+      options={{ headerShown: false }}
+    />
+    <Stack.Screen 
+      name="Booking" 
+      component={BookingScreen}
+      options={{ 
+        title: 'Book Slot',
+        headerStyle: { backgroundColor: '#3B82F6' },
+        headerTintColor: '#fff',
+      }}
+    />
+  </Stack.Navigator>
+);
+
 const MainTabs = () => (
   <Tab.Navigator
     screenOptions={({ route }) => ({
@@ -38,7 +57,7 @@ const MainTabs = () => (
       headerShown: false,
     })}
   >
-    <Tab.Screen name="Find Parking" component={FindParkingScreen} />
+    <Tab.Screen name="Find Parking" component={FindParkingStack} />
     <Tab.Screen name="Bookings" component={MyBookingScreen} />
     <Tab.Screen name="Profile" component={ProfileScreen} />
   </Tab.Navigator>
@@ -46,15 +65,10 @@ const MainTabs = () => (
 
 const MainStack = () => (
   <Stack.Navigator>
-    <Stack.Screen name="MainTabs" component={MainTabs} options={{ headerShown: false }} />
     <Stack.Screen 
-      name="Booking" 
-      component={BookingScreen}
-      options={{ 
-        title: 'Book Slot',
-        headerStyle: { backgroundColor: '#3B82F6' },
-        headerTintColor: '#fff',
-      }}
+      name="MainTabs" 
+      component={MainTabs} 
+      options={{ headerShown: false }} 
     />
   </Stack.Navigator>
 );
